@@ -48,3 +48,13 @@ long-running local process supports repeated execution and an authenticated,
 loopback-only webhook that injects event JSON into the first root input step.
 Run results and CSV artifacts are persisted to a unique run directory.
 This provides genuine local background automation without paid infrastructure.
+
+## Released
+
+- Public GitHub: https://github.com/MurshidTaha/FlowForge
+- Free live workspace: https://tahagillani-flowforge.static.hf.space/
+- Eight engine and local-runner tests passed; CI succeeded.
+- Real local/browser tests passed, including drag/edit, real API, CSV,
+  persistence, authenticated loopback webhook and recurring local execution.
+- Public deployment verified on desktop and 390px mobile viewport.
+- Screenshot and case study saved. Cost: zero.

@@ -41,3 +41,12 @@ The browser UI executes on device and JSON APIs must support CORS. Browser
 repeat timers require an open tab. The optional Node runner supports local
 unattended schedules and webhooks while its process is active. Private team
 workspaces, hosted webhooks and managed secret storage are future features.
+
+## Public verification
+
+Live workspace: https://tahagillani-flowforge.static.hf.space/
+
+The deployed interface ran the DevPulse API workflow and downloaded an
+inventory CSV in a real browser. A 390px viewport had no horizontal page
+overflow. GitHub Actions run 52051694502 passed all eight tests. A separate
+real scheduler check persisted two successful runs at a ten-second interval.

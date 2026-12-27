@@ -68,3 +68,13 @@ POST a JSON payload to http://127.0.0.1:8787/run with an Authorization Bearer
 header. The runner injects the payload into the root input and executes the
 workflow. It binds only to loopback; remote/public webhooks would require a
 separate secured deployment. No secrets are embedded in the workflow JSON.
+
+## Live release
+
+https://tahagillani-flowforge.static.hf.space/
+
+![Visual workflow workspace](docs/workflow.png)
+
+The public browser deployment passed the live DevPulse workflow, conditional
+branching, real CSV download and mobile viewport checks. The local scheduler
+was also verified to execute and persist two actual recurring runs.
