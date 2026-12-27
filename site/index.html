@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowForge — Automation workspace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="mark">F</span><b>FlowForge</b></a>
+  <div class="header-actions"><span class="local-label"><i></i> Local workspace</span><button id="export-flow" class="ghost">Export</button><button id="run" class="primary"><span>▶</span> Run workflow</button></div>
+</header>
+<div class="app">
+  <aside class="left">
+    <div class="aside-top"><h2>Workflows</h2><button id="new-flow" class="icon-button" title="New workflow">+</button></div>
+    <div id="workflows" class="workflow-list"></div>
+    <div class="rule"></div>
+    <div class="aside-top"><h2>Add a step</h2></div>
+    <div id="palette" class="palette"></div>
+    <div class="rule"></div>
+    <button class="ghost full" id="import-flow">Import workflow</button><input type="file" id="file" accept=".json" hidden>
+    <div class="hint">Build and run locally. Your workflows stay in this browser.</div>
+  </aside>
+  <main class="editor">
+    <div class="editor-header"><div class="title-group"><input id="flow-name" aria-label="Workflow name" maxlength="75"><div id="flow-meta" class="subtext"></div></div><div class="toolbar"><button id="fit" title="Fit canvas">Fit</button><button id="zoom-out" title="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" title="Zoom in">+</button></div></div>
+    <div class="canvas-viewport" id="viewport"><div id="stage-size"><div class="stage" id="stage">
+      <canvas id="connections" aria-hidden="true"></canvas><div id="nodes"></div>
+    </div></div><div class="canvas-note">Drag steps to arrange. Select a step to configure its inputs.</div></div>
+    <section class="run-panel" id="run-panel">
+      <div class="run-header"><div><h2>Execution</h2><span class="subtext" id="run-summary">Run the workflow to inspect outputs.</span></div><label class="schedule">Repeat while open <select id="interval" aria-label="Run interval"><option value="0">Off</option><option value="1">Every 1 min</option><option value="5">Every 5 min</option><option value="15">Every 15 min</option></select></label></div>
+      <div class="runs-body"><div id="run-history" class="history"></div><div id="output" class="output"><p class="placeholder">Select a step and execute the workflow to see its data.</p></div></div>
+    </section>
+  </main>
+  <aside class="right"><div class="aside-top"><h2>Step inspector</h2><span class="tag" id="step-kind">No step</span></div><div id="inspector"></div></aside>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
