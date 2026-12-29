@@ -14,7 +14,7 @@ function injectInput(workflow,payload){
 }
 
 async function persistRun(workflow,outputDir,payload){
-  const report=await runWorkflow(payload===undefined?workflow:injectInput(workflow,payload));
+  const report=await runWorkflow(payload===undefined?workflow:injectInput(workflow,payload),{secrets:process.env,allowLoopback:true});
   const folder=resolve(outputDir,report.id);
   await mkdir(folder,{recursive:true});
   await writeFile(resolve(folder,"report.json"),JSON.stringify(report,null,2),"utf8");

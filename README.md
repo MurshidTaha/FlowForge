@@ -1,80 +1,42 @@
 # FlowForge
 
-Visual data and API automation, without a server or paid subscription.
+A practical workflow editor and local automation runner by Muhammad Taha. Build your own automated processes, execute real HTTP requests and turn API or file data into reusable outputs.
 
-## What it solves
+## Create a workflow
 
-Turn repetitive data preparation into reusable workflows. The service incident
-template reads live DevPulse status data, extracts services requiring attention,
-branches based on the result, and exports a report. The inventory template
-filters low-stock products and exports a purchasing CSV.
+1. Start with a new workflow and choose JSON input (or import a CSV/JSON file) or an HTTP request.
+2. Add steps and select their inputs. Filter records, select paths, map fields, construct JSON payloads or select a conditional branch.
+3. Configure HTTP methods including POST, PUT, PATCH and DELETE for real API/webhook actions. Use previous step output or a custom JSON body. GET and HEAD can retry; write actions execute once per run.
+4. Run and inspect step output, download CSV or JSON, and review execution history.
+5. Export the workflow JSON to reuse it elsewhere. Start from either optional template or a completely empty workflow.
 
-## Use the workspace
+Use `{{input.field}}` to refer to previous step data in a JSON template, `{{input}}` to preserve the full payload, and `{{env:KEY}}` in headers for runtime credentials. A bearer token environment-variable name can also be configured. Enter runtime credentials in the password fields at execution time; they are held in memory and excluded from workflow JSON. The browser stores the workflow definitions and run outputs locally, so use a trusted device for sensitive data. Browser HTTP requests require an endpoint that supports CORS. HTTPS is supported, as are explicit local loopback endpoints for local testing.
 
-- Pick a template or create an empty workflow.
-- Add steps using the left palette. Drag each step to arrange the canvas.
-- Configure the selected step in the right inspector; choose its input and
-  condition route to connect it to upstream steps.
-- Run the workflow, click a step to inspect its result, and export JSON or CSV.
-- Use the execution history to review prior runs. Import/export workflows as JSON.
-- Enable repeat every 1, 5 or 15 minutes while the workspace stays open.
+## Execute real automations outside the browser
 
-The browser stores workflows and up to 50 runs locally. An HTTPS API must allow
-CORS, and requests omit cookies. API requests retry up to three times. The
-execution engine rejects cycles and invalid connections, skips unused branches
-and stops downstream execution after a failure. CSV exports escape formula-like
-values and retain configured headers when no rows match.
+Download `flowforge-runner.zip` from the workspace and extract it. Install free Node.js 22 or newer and save your exported workflow in the runner folder. No paid account is required.
 
-## Run locally
+```sh
+node runner.js run flowforge-workflow.json
+node runner.js schedule flowforge-workflow.json 300
+```
 
-    python -m http.server 8080 --directory site
+The schedule runs every five minutes after the last execution finishes. Run reports, CSV and JSON output files are saved in a unique local `runs/` folder. Keep the PC or a self-hosted runner running for unattended execution. Configure named environment secrets before executing a private API workflow.
 
-Open http://localhost:8080.
+For an incoming local webhook, export a workflow with a root JSON input, set `FLOWFORGE_WEBHOOK_TOKEN` to an independently chosen token of at least 16 characters, then run:
 
-## Tests
+```sh
+node runner.js webhook flowforge-workflow.json 8787
+```
 
-    npm test
+POST a JSON payload to `http://127.0.0.1:8787/run` with the bearer token. The authenticated local receiver injects the input and executes the workflow. Public remote webhooks need a separately secured host. Browser scheduling runs while the page remains open.
 
-Optional real browser smoke test (Windows Edge and Playwright installed):
+## Tests and release
 
-    python browser_smoke.py
+`npm test` exercises real transformations, CSV output, branch handling, retries, an authenticated loopback webhook, and a real HTTP POST with transformed payload and runtime authentication. Ten tests passed. Chrome browser testing verified CSV import, custom workflow construction, actual HTTP POST, download, persistence, setup instructions and mobile layout. `python scripts/build_runner.py` regenerates the downloadable runner bundle; the bundle was extracted and used to execute its example workflow successfully.
 
-## Deployment and limits
-
-The static site is suitable for Hugging Face Static Spaces.
-Scheduled actions only run while the tab is open; browser timers may be
-throttled in the background. Incoming webhooks, private team accounts,
-background hosting, credential vaults and authenticated API integrations are
-outside the browser-only MVP. No AI services or payment methods are required.
-
-See PLAN.md and CASE_STUDY.md for the project design and verification details.
-
-## Local automation runner
-
-Export any workflow from the browser and use the optional Node runner when
-you need unattended execution on your own computer:
-
-    node runner.js run workflow.json
-    node runner.js schedule workflow.json 60
-
-Each execution writes report.json and CSV outputs into its unique runs folder.
-The schedule runs after each previous execution finishes. For incoming local
-webhooks, export a workflow with a root JSON Input step, set your own
-FLOWFORGE_WEBHOOK_TOKEN (at least 16 characters) and start:
-
-    node runner.js webhook workflow.json 8787
-
-POST a JSON payload to http://127.0.0.1:8787/run with an Authorization Bearer
-header. The runner injects the payload into the root input and executes the
-workflow. It binds only to loopback; remote/public webhooks would require a
-separate secured deployment. No secrets are embedded in the workflow JSON.
-
-## Live release
+Run the editor locally with `python -m http.server 8080 --directory site` and open `http://localhost:8080`.
 
 https://tahagillani-flowforge.static.hf.space/
 
-![Visual workflow workspace](docs/workflow.png)
-
-The public browser deployment passed the live DevPulse workflow, conditional
-branching, real CSV download and mobile viewport checks. The local scheduler
-was also verified to execute and persist two actual recurring runs.
+![Workflow editor and actual HTTP action result](docs/workflow.png)
