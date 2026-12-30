@@ -40,3 +40,7 @@ Run the editor locally with `python -m http.server 8080 --directory site` and op
 https://tahagillani-flowforge.static.hf.space/
 
 ![Workflow editor and actual HTTP action result](docs/workflow.png)
+
+## Engineering case study
+
+[Muhammad Taha’s project case study](https://tahagillani.me/projects/flowforge) presents the architecture, verified results and scope of this project.
